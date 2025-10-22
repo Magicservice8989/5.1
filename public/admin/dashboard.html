@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>PoQuickForms Dashboard</title>
+<meta name='viewport' content='width=device-width,initial-scale=1' />
+<style>body{font-family:Arial;margin:12px} button{margin:6px;padding:8px} pre{background:#f5f7ff;padding:12px;border-radius:6px}</style>
+</head>
+<body>
+<h1>📊 PoQuickForms Dashboard (v5.1)</h1>
+<p>Welcome, Admin!</p>
+<button onclick="window.location='/admin/logout'">Logout</button>
+<h3>Quick Actions</h3>
+<button onclick='refreshStatus()'>Status</button>
+<button onclick='listForms()'>List Forms</button>
+<button onclick='showUpload()'>Add Form</button>
+<button onclick='manageRules()'>Manage Rules</button>
+<button onclick='showLogs()'>Show Logs</button>
+<button onclick='serverOn()'>Server ON</button>
+<button onclick='serverOff()'>Server OFF</button>
+<button onclick='restartServer()'>Restart</button>
+<button onclick='showFeedback()'>Feedback</button>
+<hr/>
+<div id='box'></div>
+<div id='upload' style='display:none'>
+  <h4>Upload Form</h4>
+  Category: <input id='cat' placeholder='Category name' /> <br/>
+  File: <input id='file' type='file' /> <br/>
+  <button onclick='uploadForm()'>Upload</button>
+</div>
+<div id='broadcast' style='margin-top:12px'>
+  <h4>Broadcast</h4>
+  <textarea id='bcmsg' placeholder='Message to broadcast' rows=3 style='width:100%'></textarea>
+  <button onclick='doBroadcast()'>Send Broadcast (2s/user)</button>
+</div>
+<script>
+async function refreshStatus(){ const r=await fetch('/api/status'); const j=await r.json(); alert(JSON.stringify(j,null,2)); }
+async function listForms(){ const r=await fetch('/api/forms'); const j=await r.json(); document.getElementById('box').innerText = JSON.stringify(j,null,2); }
+function showUpload(){ document.getElementById('upload').style.display='block'; }
+async function uploadForm(){ const cat=document.getElementById('cat').value||'uncategorized'; const f=document.getElementById('file').files[0]; if(!f) return alert('Choose file'); const fd=new FormData(); fd.append('formFile', f); fd.append('category', cat); const r=await fetch('/api/forms/upload',{method:'POST',body:fd}); const j=await r.json(); if(j.ok){ alert('Uploaded'); listForms(); } else alert('Error'); }
+async function manageRules(){ const r=await fetch('/api/rules'); const j=await r.json(); let s=JSON.stringify(j,null,2); const newRules = prompt('Edit rules JSON', s); if (!newRules) return; await fetch('/api/rules',{method:'POST',headers:{'Content-Type':'application/json'},body:newRules}); alert('Saved'); }
+async function showLogs(){ const r=await fetch('/api/logs'); const j=await r.text(); document.getElementById('box').innerHTML = '<pre>'+j+'</pre>'; }
+async function serverOn(){ const r=await fetch('/api/server/set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'running'})}); const j=await r.json(); alert('Server: '+j.status); }
+async function serverOff(){ const r=await fetch('/api/server/set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'maintenance'})}); const j=await r.json(); alert('Server: '+j.status); }
+async function restartServer(){ const r=await fetch('/api/server/restart',{method:'POST'}); const j=await r.json(); alert(j.msg); }
+async function showFeedback(){ const r=await fetch('/api/feedback'); const j=await r.json(); document.getElementById('box').innerText = JSON.stringify(j,null,2); }
+async function doBroadcast(){ const msg=document.getElementById('bcmsg').value; if(!msg) return alert('Empty'); if(!confirm('Send broadcast?')) return; const r=await fetch('/api/broadcast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})}); const j=await r.json(); alert(JSON.stringify(j)); }
+</script>
+</body>
+</html>

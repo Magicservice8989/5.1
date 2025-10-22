@@ -1,0 +1,16 @@
+{
+  "keywords": [
+    {
+      "keyword": "hi",
+      "matchType": "includes",
+      "reply": "\ud83d\udc4b Hi! Type 'menu' to see options.",
+      "enabled": true
+    },
+    {
+      "keyword": "urgent",
+      "matchType": "includes",
+      "reply": "\ud83d\udea8 Admin has been notified. Please wait.",
+      "enabled": true
+    }
+  ]
+}

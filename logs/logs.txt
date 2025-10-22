@@ -1,0 +1,31 @@
+[2025-10-21T17:50:18.360Z] Forms cache rebuilt: 4
+[2025-10-21T17:50:18.370Z] Rules loaded: 2
+[2025-10-21T17:50:18.578Z] Server started on port 3000
+[2025-10-21T17:51:03.275Z] WhatsApp client ready
+[2025-10-21T17:51:16.318Z] OTP sent
+[2025-10-21T17:51:23.468Z] Admin OTP verified
+[2025-10-21T17:57:07.986Z] Forms cache rebuilt: 4
+[2025-10-21T17:57:07.997Z] Rules loaded: 2
+[2025-10-21T17:57:08.066Z] Server started on port 3000
+[2025-10-21T17:58:54.370Z] WhatsApp client ready
+[2025-10-21T17:58:59.576Z] OTP sent
+[2025-10-21T17:59:09.181Z] Admin OTP verified
+[2025-10-21T17:59:29.384Z] Msg from 918460165085@c.us: Hi
+[2025-10-21T17:59:35.381Z] Msg from 918460165085@c.us: Menu
+[2025-10-21T17:59:39.438Z] Msg from 918460165085@c.us: 1
+[2025-10-21T17:59:44.447Z] Msg from 918460165085@c.us: 1
+[2025-10-21T17:59:48.760Z] Msg from 918460165085@c.us: 1
+[2025-10-21T17:59:49.768Z] Sent PO_2025_01.pdf to 918460165085@c.us
+[2025-10-21T18:08:17.160Z] Forms cache rebuilt: 4
+[2025-10-21T18:08:17.174Z] Rules loaded: 2
+[2025-10-21T18:08:17.225Z] Server started on port 3000
+[2025-10-21T18:11:32.190Z] Forms cache rebuilt: 4
+[2025-10-21T18:11:32.201Z] Rules loaded: 2
+[2025-10-21T18:11:32.249Z] Server started on port 3000
+[2025-10-21T18:12:46.509Z] WhatsApp client ready
+[2025-10-21T18:13:13.030Z] OTP sent
+[2025-10-21T18:13:21.288Z] Admin OTP verified
+[2025-10-21T18:14:53.864Z] Msg from status@broadcast: 
+[2025-10-21T18:22:31.168Z] Forms cache rebuilt: 4
+[2025-10-21T18:22:31.179Z] Rules loaded: 2
+[2025-10-21T18:22:31.231Z] Server started on port 3000
